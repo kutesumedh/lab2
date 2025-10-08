@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Frontend App</title>
+    <script>
+      async function fetchBackend() {
+        try {
+          // Use the service name "backend" for internal Docker communication
+          const response = await fetch("http://backend:5000/api/hello");
+          const data = await response.json();
+          document.getElementById("root").innerText = data.message;
+        } catch (error) {
+          document.getElementById("root").innerText = "Error connecting to backend";
+          console.error(error);
+        }
+      }
+
+      window.onload = fetchBackend;
+    </script>
+  </head>
+  <body>
+    <h1>Frontend App</h1>
+    <div id="root">Loading...</div>
+  </body>
+</html>
